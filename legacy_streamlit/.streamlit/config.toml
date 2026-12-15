@@ -1,0 +1,21 @@
+[server]
+maxUploadSize = 200
+# File uploads return 403 when Streamlit's XSRF cookie check fails, which happens
+# when the page is opened under a different address than the server expects
+# (e.g. 127.0.0.1 vs localhost), from an embedded/preview browser, after a server
+# restart with an old tab, or when the browser blocks cookies.
+# This app is meant to run locally, so the check is turned off.
+# Turn both back on (true) before deploying it on a shared server.
+enableXsrfProtection = false
+enableCORS = false
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#8B5CF6"
+backgroundColor = "#0A0E17"
+secondaryBackgroundColor = "#111725"
+textColor = "#E6EAF2"
+borderColor = "#222C40"
