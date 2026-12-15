@@ -104,6 +104,21 @@ pytest
 
 The tests use a fake Groq client, so no API key or network is needed.
 
+## Accuracy
+
+`evals/` measures how often the app turns a question into the right answer. It runs 48 questions
+(aggregates, filters, grouping, rankings, dates, percentages and window functions, a join, chat
+follow-ups, and two questions the data cannot answer) through the app's own pipeline with Groq, and
+compares each result with the result of a hand-written gold query (execution accuracy).
+
+```bash
+python -m evals.run_eval            # needs GROQ_API_KEY; writes evals/REPORT.md and evals/results/*.json
+python -m evals.run_eval --runs 3   # repeat the set to see run-to-run variation
+python -m evals.run_eval --gold     # check the harness itself: gold SQL as the model, no API calls
+```
+
+Latest results, with every failure and its SQL, are in [evals/REPORT.md](evals/REPORT.md).
+
 ## Troubleshooting
 
 - **`model_not_found` from Groq:** pick another model under Settings; the list comes live from your key.

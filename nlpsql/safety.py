@@ -13,17 +13,20 @@ class UnsafeQueryError(ValueError):
 
 _ALLOWED_TYPES = {duckdb.StatementType.SELECT}
 
-# Belt-and-braces keyword check on top of the parser. These never belong in a
-# read-only analytical query, even inside a CTE. REPLACE is only blocked as a
-# statement keyword (CREATE OR REPLACE, INSERT OR REPLACE, REPLACE INTO); when
-# followed by "(" it is the harmless REPLACE() string function or DuckDB's
-# SELECT * REPLACE (...) column modifier, so it is allowed.
-_FORBIDDEN = re.compile(
-    r"\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|REPLACE(?!\s*\()|TRUNCATE|ATTACH|DETACH|"
-    r"COPY|EXPORT|IMPORT|INSTALL|LOAD|PRAGMA|SET|RESET|CALL|CHECKPOINT|VACUUM|"
-    r"GRANT|REVOKE|USE)\b",
-    re.IGNORECASE,
-)
+# Belt-and-braces check on top of the parser: the statement must not *start*
+# with a command keyword. Only the leading word is checked, because DuckDB
+# accepts almost all of these words as ordinary column names (load, use, call,
+# set, copy, ...). Inside a single SELECT statement they can only be
+# identifiers or harmless syntax such as the REPLACE() string function, so
+# matching them anywhere blocked valid queries. The parser's statement-type
+# check above is what actually keeps queries read-only.
+_FORBIDDEN_LEADING = {
+    "INSERT", "UPDATE", "DELETE", "DROP", "ALTER", "CREATE", "REPLACE",
+    "TRUNCATE", "ATTACH", "DETACH", "COPY", "EXPORT", "IMPORT", "INSTALL",
+    "LOAD", "PRAGMA", "SET", "RESET", "CALL", "CHECKPOINT", "VACUUM", "GRANT",
+    "REVOKE", "USE", "MERGE", "UPSERT", "BEGIN", "COMMIT", "ROLLBACK",
+}
+_LEADING_WORD = re.compile(r"^[\s(]*([A-Za-z_]+)")
 
 
 def _strip_strings_and_comments(sql: str) -> str:
@@ -61,8 +64,8 @@ def validate_select(sql: str) -> str:
             f"Only read-only SELECT queries are allowed (got {statements[0].type.name})."
         )
 
-    match = _FORBIDDEN.search(_strip_strings_and_comments(sql))
-    if match:
-        raise UnsafeQueryError(f"The keyword {match.group(1).upper()} is not allowed.")
+    lead = _LEADING_WORD.match(_strip_strings_and_comments(sql))
+    if lead and lead.group(1).upper() in _FORBIDDEN_LEADING:
+        raise UnsafeQueryError(f"The keyword {lead.group(1).upper()} is not allowed.")
 
     return sql

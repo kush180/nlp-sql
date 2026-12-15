@@ -1,0 +1,2100 @@
+{
+  "meta": {
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-15 17:52 UTC",
+    "git": "d13ff79 (uncommitted changes)",
+    "python": "3.12.0",
+    "duckdb": "2.0.1",
+    "questions": 48,
+    "runs": 1
+  },
+  "summary": [
+    {
+      "n": 48,
+      "strict": 33,
+      "relaxed": 48,
+      "by_category": {
+        "aggregate": {
+          "n": 6,
+          "strict": 6,
+          "relaxed": 6
+        },
+        "filter": {
+          "n": 4,
+          "strict": 4,
+          "relaxed": 4
+        },
+        "group_by": {
+          "n": 6,
+          "strict": 6,
+          "relaxed": 6
+        },
+        "ranking": {
+          "n": 6,
+          "strict": 2,
+          "relaxed": 6
+        },
+        "date": {
+          "n": 8,
+          "strict": 4,
+          "relaxed": 8
+        },
+        "multi_filter": {
+          "n": 5,
+          "strict": 4,
+          "relaxed": 5
+        },
+        "percent_window": {
+          "n": 4,
+          "strict": 1,
+          "relaxed": 4
+        },
+        "join": {
+          "n": 4,
+          "strict": 2,
+          "relaxed": 4
+        },
+        "follow_up": {
+          "n": 3,
+          "strict": 2,
+          "relaxed": 3
+        },
+        "unanswerable": {
+          "n": 2,
+          "strict": 2,
+          "relaxed": 2
+        }
+      },
+      "statuses": {
+        "correct": 46,
+        "declined": 2
+      },
+      "repaired": 0,
+      "median_latency_s": 7.08
+    }
+  ],
+  "runs": [
+    [
+      {
+        "id": "q01",
+        "category": "aggregate",
+        "question": "How many orders are there in total?",
+        "gold_sql": [
+          "SELECT COUNT(*) FROM sales"
+        ],
+        "pred_sql": "SELECT COUNT(*) AS total_orders FROM \"sales\"",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 1.17,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "600"
+          ]
+        ],
+        "pred_columns": [
+          "total_orders"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "600"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q02",
+        "category": "aggregate",
+        "question": "What is the total revenue?",
+        "gold_sql": [
+          "SELECT SUM(revenue) FROM sales"
+        ],
+        "pred_sql": "SELECT SUM(revenue) AS total_revenue FROM \"sales\"",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 0.93,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "512042.9900000002"
+          ]
+        ],
+        "pred_columns": [
+          "total_revenue"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "512042.9900000002"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q03",
+        "category": "aggregate",
+        "question": "What is the average revenue per order?",
+        "gold_sql": [
+          "SELECT AVG(revenue) FROM sales"
+        ],
+        "pred_sql": "WITH order_rev AS (SELECT \"order_id\", SUM(\"revenue\") AS order_revenue FROM \"sales\" GROUP BY \"order_id\") SELECT ROUND(AVG(order_revenue), 2) AS avg_revenue_per_order FROM order_rev",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 1.05,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "853.4"
+          ]
+        ],
+        "pred_columns": [
+          "avg_revenue_per_order"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "853.4049833333337"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q04",
+        "category": "filter",
+        "question": "How many orders came from the West region?",
+        "gold_sql": [
+          "SELECT COUNT(*) FROM sales WHERE region = 'West'"
+        ],
+        "pred_sql": "SELECT COUNT(*) AS orders_count FROM \"sales\" WHERE \"region\" = 'West'",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 0.88,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "134"
+          ]
+        ],
+        "pred_columns": [
+          "orders_count"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "134"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q05",
+        "category": "aggregate",
+        "question": "How many different products do we sell?",
+        "gold_sql": [
+          "SELECT COUNT(DISTINCT product) FROM sales"
+        ],
+        "pred_sql": "SELECT COUNT(DISTINCT \"product\") AS product_count FROM \"sales\"",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 0.74,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "8"
+          ]
+        ],
+        "pred_columns": [
+          "product_count"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "8"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q06",
+        "category": "aggregate",
+        "question": "What is the highest unit price on any order?",
+        "gold_sql": [
+          "SELECT MAX(unit_price) FROM sales"
+        ],
+        "pred_sql": "SELECT MAX(unit_price) AS max_unit_price FROM \"sales\"",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 0.92,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "1391.49"
+          ]
+        ],
+        "pred_columns": [
+          "max_unit_price"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "1391.49"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q07",
+        "category": "filter",
+        "question": "How many laptops were sold in total?",
+        "gold_sql": [
+          "SELECT SUM(quantity) FROM sales WHERE product = 'Laptop'"
+        ],
+        "pred_sql": "SELECT SUM(quantity) AS total_laptops\nFROM \"sales\"\nWHERE \"product\" ILIKE 'laptop%'",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 0.75,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "156"
+          ]
+        ],
+        "pred_columns": [
+          "total_laptops"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "156"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q08",
+        "category": "aggregate",
+        "question": "List all product categories.",
+        "gold_sql": [
+          "SELECT DISTINCT category FROM sales"
+        ],
+        "pred_sql": "SELECT DISTINCT \"category\" FROM \"sales\" ORDER BY \"category\" LIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 0.92,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "Electronics"
+          ],
+          [
+            "Furniture"
+          ],
+          [
+            "Stationery"
+          ]
+        ],
+        "pred_columns": [
+          "category"
+        ],
+        "pred_rows": 3,
+        "gold_preview": [
+          [
+            "Electronics"
+          ],
+          [
+            "Stationery"
+          ],
+          [
+            "Furniture"
+          ]
+        ],
+        "gold_rows": 3
+      },
+      {
+        "id": "q09",
+        "category": "filter",
+        "question": "What was the total revenue from Stationery?",
+        "gold_sql": [
+          "SELECT SUM(revenue) FROM sales WHERE category = 'Stationery'"
+        ],
+        "pred_sql": "SELECT SUM(revenue) AS total_revenue\nFROM sales\nWHERE category = 'Stationery'",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 0.62,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "2894.3900000000003"
+          ]
+        ],
+        "pred_columns": [
+          "total_revenue"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "2894.3900000000003"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q10",
+        "category": "filter",
+        "question": "How many orders had a quantity of 5?",
+        "gold_sql": [
+          "SELECT COUNT(*) FROM sales WHERE quantity = 5"
+        ],
+        "pred_sql": "SELECT COUNT(*) AS orders_with_quantity_5 FROM \"sales\" WHERE \"quantity\" = 5",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 1.07,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "118"
+          ]
+        ],
+        "pred_columns": [
+          "orders_with_quantity_5"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "118"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q11",
+        "category": "group_by",
+        "question": "Total revenue by category",
+        "gold_sql": [
+          "SELECT category, SUM(revenue) FROM sales GROUP BY category"
+        ],
+        "pred_sql": "WITH category_revenue AS (\n    SELECT \"category\" AS category,\n           SUM(\"revenue\") AS total_revenue\n    FROM \"sales\"\n    GROUP BY \"category\"\n)\nSELECT category, total_revenue\nFROM category_revenue\nORDER BY total_revenue DESC\nLIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 6.91,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "Electronics",
+            "422985.29999999993"
+          ],
+          [
+            "Furniture",
+            "86163.29999999997"
+          ],
+          [
+            "Stationery",
+            "2894.3900000000003"
+          ]
+        ],
+        "pred_columns": [
+          "category",
+          "total_revenue"
+        ],
+        "pred_rows": 3,
+        "gold_preview": [
+          [
+            "Electronics",
+            "422985.29999999993"
+          ],
+          [
+            "Stationery",
+            "2894.3900000000003"
+          ],
+          [
+            "Furniture",
+            "86163.29999999997"
+          ]
+        ],
+        "gold_rows": 3
+      },
+      {
+        "id": "q12",
+        "category": "group_by",
+        "question": "Number of orders per region",
+        "gold_sql": [
+          "SELECT region, COUNT(*) FROM sales GROUP BY region"
+        ],
+        "pred_sql": "WITH orders_per_region AS (\n    SELECT region, COUNT(DISTINCT order_id) AS order_count\n    FROM sales\n    GROUP BY region\n)\nSELECT region AS x, order_count AS y\nFROM orders_per_region\nORDER BY order_count DESC\nLIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 8.48,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "East",
+            "161"
+          ],
+          [
+            "North",
+            "156"
+          ],
+          [
+            "South",
+            "149"
+          ],
+          [
+            "West",
+            "134"
+          ]
+        ],
+        "pred_columns": [
+          "x",
+          "y"
+        ],
+        "pred_rows": 4,
+        "gold_preview": [
+          [
+            "North",
+            "156"
+          ],
+          [
+            "East",
+            "161"
+          ],
+          [
+            "West",
+            "134"
+          ],
+          [
+            "South",
+            "149"
+          ]
+        ],
+        "gold_rows": 4
+      },
+      {
+        "id": "q13",
+        "category": "group_by",
+        "question": "Average unit price for each product",
+        "gold_sql": [
+          "SELECT product, AVG(unit_price) FROM sales GROUP BY product"
+        ],
+        "pred_sql": "SELECT product AS x, AVG(unit_price) AS y FROM sales GROUP BY product ORDER BY y DESC LIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 6.88,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "Laptop",
+            "1154.423454545455"
+          ],
+          [
+            "Phone",
+            "703.7378431372548"
+          ],
+          [
+            "Desk",
+            "273.6364"
+          ],
+          [
+            "Chair",
+            "179.29191780821915"
+          ],
+          [
+            "Headphones",
+            "123.32876543209878"
+          ]
+        ],
+        "pred_columns": [
+          "x",
+          "y"
+        ],
+        "pred_rows": 8,
+        "gold_preview": [
+          [
+            "Phone",
+            "703.7378431372548"
+          ],
+          [
+            "Chair",
+            "179.29191780821915"
+          ],
+          [
+            "Desk",
+            "273.6364"
+          ],
+          [
+            "Notebook",
+            "4.96900900900901"
+          ],
+          [
+            "Lamp",
+            "39.08578125000001"
+          ]
+        ],
+        "gold_rows": 8
+      },
+      {
+        "id": "q14",
+        "category": "group_by",
+        "question": "Total quantity sold for each product in the Electronics category",
+        "gold_sql": [
+          "SELECT product, SUM(quantity) FROM sales WHERE category = 'Electronics' GROUP BY product"
+        ],
+        "pred_sql": "SELECT product AS x,\n       SUM(quantity) AS y\nFROM sales\nWHERE category = 'Electronics'\nGROUP BY product\nORDER BY y DESC\nLIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 6.99,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "Phone",
+            "302"
+          ],
+          [
+            "Headphones",
+            "244"
+          ],
+          [
+            "Laptop",
+            "156"
+          ]
+        ],
+        "pred_columns": [
+          "x",
+          "y"
+        ],
+        "pred_rows": 3,
+        "gold_preview": [
+          [
+            "Phone",
+            "302"
+          ],
+          [
+            "Laptop",
+            "156"
+          ],
+          [
+            "Headphones",
+            "244"
+          ]
+        ],
+        "gold_rows": 3
+      },
+      {
+        "id": "q15",
+        "category": "group_by",
+        "question": "Revenue broken down by region and category",
+        "gold_sql": [
+          "SELECT region, category, SUM(revenue) FROM sales GROUP BY region, category"
+        ],
+        "pred_sql": "SELECT \"region\", \"category\", SUM(\"revenue\") AS total_revenue FROM \"sales\" GROUP BY \"region\", \"category\" ORDER BY \"region\", total_revenue DESC LIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 8.07,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "East",
+            "Electronics",
+            "92868.84999999998"
+          ],
+          [
+            "East",
+            "Furniture",
+            "23644.379999999997"
+          ],
+          [
+            "East",
+            "Stationery",
+            "842.2599999999999"
+          ],
+          [
+            "North",
+            "Electronics",
+            "127381.31000000003"
+          ],
+          [
+            "North",
+            "Furniture",
+            "20714.930000000004"
+          ]
+        ],
+        "pred_columns": [
+          "region",
+          "category",
+          "total_revenue"
+        ],
+        "pred_rows": 12,
+        "gold_preview": [
+          [
+            "East",
+            "Electronics",
+            "92868.84999999998"
+          ],
+          [
+            "East",
+            "Stationery",
+            "842.2599999999999"
+          ],
+          [
+            "East",
+            "Furniture",
+            "23644.379999999997"
+          ],
+          [
+            "North",
+            "Electronics",
+            "127381.31000000003"
+          ],
+          [
+            "North",
+            "Stationery",
+            "593.02"
+          ]
+        ],
+        "gold_rows": 12
+      },
+      {
+        "id": "q16",
+        "category": "group_by",
+        "question": "What is the average quantity per order in each region?",
+        "gold_sql": [
+          "SELECT region, AVG(quantity) FROM sales GROUP BY region"
+        ],
+        "pred_sql": "SELECT \"region\", SUM(\"quantity\")::DOUBLE / COUNT(DISTINCT \"order_id\") AS \"avg_quantity\"\nFROM \"sales\"\nGROUP BY \"region\"\nORDER BY \"region\"\nLIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.46,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "East",
+            "3.0745341614906834"
+          ],
+          [
+            "North",
+            "2.7884615384615383"
+          ],
+          [
+            "South",
+            "2.9731543624161074"
+          ],
+          [
+            "West",
+            "3.037313432835821"
+          ]
+        ],
+        "pred_columns": [
+          "region",
+          "avg_quantity"
+        ],
+        "pred_rows": 4,
+        "gold_preview": [
+          [
+            "South",
+            "2.9731543624161074"
+          ],
+          [
+            "North",
+            "2.7884615384615383"
+          ],
+          [
+            "East",
+            "3.0745341614906834"
+          ],
+          [
+            "West",
+            "3.037313432835821"
+          ]
+        ],
+        "gold_rows": 4
+      },
+      {
+        "id": "q17",
+        "category": "ranking",
+        "question": "Which product generated the most revenue?",
+        "gold_sql": [
+          "SELECT product FROM sales GROUP BY product ORDER BY SUM(revenue) DESC LIMIT 1"
+        ],
+        "pred_sql": "SELECT product AS x, SUM(revenue) AS y FROM sales GROUP BY product ORDER BY y DESC LIMIT 1",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.4,
+        "status": "correct",
+        "strict": false,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "Phone",
+            "214507.56"
+          ]
+        ],
+        "pred_columns": [
+          "x",
+          "y"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "Phone"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q18",
+        "category": "ranking",
+        "question": "Top 3 products by total quantity sold",
+        "gold_sql": [
+          "SELECT product, SUM(quantity) AS q FROM sales GROUP BY product ORDER BY q DESC LIMIT 3"
+        ],
+        "pred_sql": "WITH product_qty AS (SELECT product, SUM(quantity) AS total_quantity FROM sales GROUP BY product) SELECT product AS x, total_quantity AS y FROM product_qty ORDER BY total_quantity DESC LIMIT 3",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 8.39,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "Notebook",
+            "332"
+          ],
+          [
+            "Phone",
+            "302"
+          ],
+          [
+            "Headphones",
+            "244"
+          ]
+        ],
+        "pred_columns": [
+          "x",
+          "y"
+        ],
+        "pred_rows": 3,
+        "gold_preview": [
+          [
+            "Notebook",
+            "332"
+          ],
+          [
+            "Phone",
+            "302"
+          ],
+          [
+            "Headphones",
+            "244"
+          ]
+        ],
+        "gold_rows": 3
+      },
+      {
+        "id": "q19",
+        "category": "ranking",
+        "question": "Which region had the fewest orders?",
+        "gold_sql": [
+          "SELECT region FROM sales GROUP BY region ORDER BY COUNT(*) ASC LIMIT 1"
+        ],
+        "pred_sql": "WITH orders_per_region AS (\n    SELECT region, COUNT(DISTINCT order_id) AS order_count\n    FROM sales\n    GROUP BY region\n)\nSELECT region, order_count\nFROM orders_per_region\nORDER BY order_count ASC\nLIMIT 1",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.27,
+        "status": "correct",
+        "strict": false,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "West",
+            "134"
+          ]
+        ],
+        "pred_columns": [
+          "region",
+          "order_count"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "West"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q20",
+        "category": "ranking",
+        "question": "What are the 5 largest orders by revenue? Show the order id and revenue.",
+        "gold_sql": [
+          "SELECT order_id, revenue FROM sales ORDER BY revenue DESC LIMIT 5"
+        ],
+        "pred_sql": "SELECT order_id, revenue FROM sales ORDER BY revenue DESC LIMIT 5",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 6.7,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "1239",
+            "6840.45"
+          ],
+          [
+            "1364",
+            "6771.5"
+          ],
+          [
+            "1519",
+            "6146.2"
+          ],
+          [
+            "1028",
+            "5690.25"
+          ],
+          [
+            "1287",
+            "5562.76"
+          ]
+        ],
+        "pred_columns": [
+          "order_id",
+          "revenue"
+        ],
+        "pred_rows": 5,
+        "gold_preview": [
+          [
+            "1239",
+            "6840.45"
+          ],
+          [
+            "1364",
+            "6771.5"
+          ],
+          [
+            "1519",
+            "6146.2"
+          ],
+          [
+            "1028",
+            "5690.25"
+          ],
+          [
+            "1287",
+            "5562.76"
+          ]
+        ],
+        "gold_rows": 5
+      },
+      {
+        "id": "q21",
+        "category": "ranking",
+        "question": "Rank the regions by total revenue, highest first",
+        "gold_sql": [
+          "SELECT region, SUM(revenue) AS r FROM sales GROUP BY region ORDER BY r DESC"
+        ],
+        "pred_sql": "WITH region_rev AS (\n    SELECT region, SUM(revenue) AS total_revenue\n    FROM sales\n    GROUP BY region\n)\nSELECT region,\n       total_revenue,\n       RANK() OVER (ORDER BY total_revenue DESC) AS revenue_rank\nFROM region_rev\nORDER BY total_revenue DESC\nLIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.43,
+        "status": "correct",
+        "strict": false,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "North",
+            "148689.25999999995",
+            "1"
+          ],
+          [
+            "West",
+            "128802.59000000001",
+            "2"
+          ],
+          [
+            "East",
+            "117355.48999999999",
+            "3"
+          ],
+          [
+            "South",
+            "117195.65000000001",
+            "4"
+          ]
+        ],
+        "pred_columns": [
+          "region",
+          "total_revenue",
+          "revenue_rank"
+        ],
+        "pred_rows": 4,
+        "gold_preview": [
+          [
+            "North",
+            "148689.25999999995"
+          ],
+          [
+            "West",
+            "128802.59000000001"
+          ],
+          [
+            "East",
+            "117355.48999999999"
+          ],
+          [
+            "South",
+            "117195.65000000001"
+          ]
+        ],
+        "gold_rows": 4
+      },
+      {
+        "id": "q22",
+        "category": "ranking",
+        "question": "Which category has the lowest average revenue per order?",
+        "gold_sql": [
+          "SELECT category FROM sales GROUP BY category ORDER BY AVG(revenue) ASC LIMIT 1"
+        ],
+        "pred_sql": "WITH cat_avg AS (\n    SELECT \"category\",\n           SUM(\"revenue\") / COUNT(DISTINCT \"order_id\") AS avg_rev_per_order\n    FROM \"sales\"\n    GROUP BY \"category\"\n)\nSELECT \"category\" AS x,\n       avg_rev_per_order AS y\nFROM cat_avg\nORDER BY y ASC\nLIMIT 1",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.75,
+        "status": "correct",
+        "strict": false,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "Stationery",
+            "16.53937142857143"
+          ]
+        ],
+        "pred_columns": [
+          "x",
+          "y"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "Stationery"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q23",
+        "category": "date",
+        "question": "Monthly revenue trend in 2025",
+        "gold_sql": [
+          "SELECT {month} AS m, SUM(revenue) FROM sales WHERE year(order_date) = 2025 GROUP BY m"
+        ],
+        "pred_sql": "WITH monthly AS (\n    SELECT date_trunc('month', order_date) AS month,\n           SUM(revenue) AS total_revenue\n    FROM sales\n    WHERE EXTRACT(year FROM order_date) = 2025\n    GROUP BY 1\n)\nSELECT month, total_revenue\nFROM monthly\nORDER BY month\nLIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.32,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "2025-01-01",
+            "48135.36999999999"
+          ],
+          [
+            "2025-02-01",
+            "38033.82000000001"
+          ],
+          [
+            "2025-03-01",
+            "54626.039999999986"
+          ],
+          [
+            "2025-04-01",
+            "39689.630000000005"
+          ],
+          [
+            "2025-05-01",
+            "62950.91999999999"
+          ]
+        ],
+        "pred_columns": [
+          "month",
+          "total_revenue"
+        ],
+        "pred_rows": 12,
+        "gold_preview": [
+          [
+            "2025-12-01",
+            "45031.67"
+          ],
+          [
+            "2025-10-01",
+            "34206.33"
+          ],
+          [
+            "2025-09-01",
+            "47174.73"
+          ],
+          [
+            "2025-03-01",
+            "54626.039999999986"
+          ],
+          [
+            "2025-05-01",
+            "62950.91999999999"
+          ]
+        ],
+        "gold_rows": 12
+      },
+      {
+        "id": "q24",
+        "category": "date",
+        "question": "Which month had the highest revenue?",
+        "gold_sql": [
+          "SELECT {month} AS m FROM sales GROUP BY m ORDER BY SUM(revenue) DESC LIMIT 1"
+        ],
+        "pred_sql": "WITH monthly_rev AS (SELECT strftime(order_date, '%Y-%m') AS month, SUM(revenue) AS total_revenue FROM sales GROUP BY month) SELECT month, total_revenue FROM monthly_rev ORDER BY total_revenue DESC LIMIT 1",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.36,
+        "status": "correct",
+        "strict": false,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "2025-05",
+            "62950.91999999999"
+          ]
+        ],
+        "pred_columns": [
+          "month",
+          "total_revenue"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "2025-05-01"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q25",
+        "category": "date",
+        "question": "What was the total revenue in Q1 2025 (January to March)?",
+        "gold_sql": [
+          "SELECT SUM(revenue) FROM sales WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2025-04-01'"
+        ],
+        "pred_sql": "SELECT SUM(\"revenue\") AS total_revenue\nFROM \"sales\"\nWHERE \"order_date\" >= TIMESTAMP '2025-01-01'\n  AND \"order_date\" < TIMESTAMP '2025-04-01'",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 6.75,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "140795.22999999995"
+          ]
+        ],
+        "pred_columns": [
+          "total_revenue"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "140795.22999999995"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q26",
+        "category": "date",
+        "question": "How many orders were placed in December 2025?",
+        "gold_sql": [
+          "SELECT COUNT(*) FROM sales WHERE order_date >= DATE '2025-12-01' AND order_date < DATE '2026-01-01'"
+        ],
+        "pred_sql": "SELECT COUNT(*) AS december_orders FROM \"sales\" WHERE EXTRACT(year FROM \"order_date\") = 2025 AND EXTRACT(month FROM \"order_date\") = 12",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 8.15,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "54"
+          ]
+        ],
+        "pred_columns": [
+          "december_orders"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "54"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q27",
+        "category": "date",
+        "question": "Total revenue by quarter",
+        "gold_sql": [
+          "SELECT {quarter} AS qt, SUM(revenue) FROM sales GROUP BY qt"
+        ],
+        "pred_sql": "WITH q AS (\n  SELECT date_trunc('quarter', order_date) AS quarter,\n         SUM(revenue) AS total_revenue\n  FROM sales\n  GROUP BY quarter\n)\nSELECT quarter, total_revenue\nFROM q\nORDER BY quarter\nLIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 9.42,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "2025-01-01",
+            "140795.22999999995"
+          ],
+          [
+            "2025-04-01",
+            "149562.20000000004"
+          ],
+          [
+            "2025-07-01",
+            "109939.98"
+          ],
+          [
+            "2025-10-01",
+            "111745.58000000003"
+          ]
+        ],
+        "pred_columns": [
+          "quarter",
+          "total_revenue"
+        ],
+        "pred_rows": 4,
+        "gold_preview": [
+          [
+            "1",
+            "140795.22999999995"
+          ],
+          [
+            "2",
+            "149562.20000000004"
+          ],
+          [
+            "3",
+            "109939.98"
+          ],
+          [
+            "4",
+            "111745.58000000003"
+          ]
+        ],
+        "gold_rows": 4
+      },
+      {
+        "id": "q28",
+        "category": "date",
+        "question": "Which day of the week has the most orders?",
+        "gold_sql": [
+          "SELECT {dow} AS d FROM sales GROUP BY d ORDER BY COUNT(*) DESC LIMIT 1"
+        ],
+        "pred_sql": "WITH daily_orders AS (\n    SELECT strftime(order_date, '%A') AS day_of_week,\n           COUNT(DISTINCT order_id) AS order_count\n    FROM sales\n    GROUP BY day_of_week\n)\nSELECT day_of_week, order_count\nFROM daily_orders\nORDER BY order_count DESC\nLIMIT 1",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.87,
+        "status": "correct",
+        "strict": false,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "Sunday",
+            "98"
+          ]
+        ],
+        "pred_columns": [
+          "day_of_week",
+          "order_count"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "Sunday"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q29",
+        "category": "date",
+        "question": "Which region had the highest revenue in the second half of 2025 (July to December)?",
+        "gold_sql": [
+          "SELECT region FROM sales WHERE order_date >= DATE '2025-07-01' AND order_date < DATE '2026-01-01' GROUP BY region ORDER BY SUM(revenue) DESC LIMIT 1"
+        ],
+        "pred_sql": "WITH regional_rev AS (\n    SELECT \n        region,\n        SUM(revenue) AS total_revenue\n    FROM sales\n    WHERE order_date >= TIMESTAMP '2025-07-01' \n      AND order_date < TIMESTAMP '2026-01-01'\n    GROUP BY region\n)\nSELECT region AS region, total_revenue\nFROM regional_rev\nORDER BY total_revenue DESC\nLIMIT 1",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.22,
+        "status": "correct",
+        "strict": false,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "North",
+            "59423.509999999995"
+          ]
+        ],
+        "pred_columns": [
+          "region",
+          "total_revenue"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "North"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q30",
+        "category": "date",
+        "question": "Show the cumulative (running total) revenue by month for 2025",
+        "gold_sql": [
+          "SELECT m, SUM(r) OVER (ORDER BY m) FROM (SELECT date_trunc('month', order_date) AS m, SUM(revenue) AS r FROM sales WHERE year(order_date) = 2025 GROUP BY m)",
+          "SELECT m, SUM(r) OVER (ORDER BY m) FROM (SELECT month(order_date) AS m, SUM(revenue) AS r FROM sales WHERE year(order_date) = 2025 GROUP BY m)"
+        ],
+        "pred_sql": "WITH monthly AS (\n  SELECT date_trunc('month', order_date) AS month,\n         SUM(revenue) AS monthly_revenue\n  FROM sales\n  WHERE EXTRACT(year FROM order_date) = 2025\n  GROUP BY 1\n)\nSELECT month,\n       monthly_revenue,\n       SUM(monthly_revenue) OVER (ORDER BY month) AS cumulative_revenue\nFROM monthly\nORDER BY month\nLIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.63,
+        "status": "correct",
+        "strict": false,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "2025-01-01",
+            "48135.36999999999",
+            "48135.36999999999"
+          ],
+          [
+            "2025-02-01",
+            "38033.82000000001",
+            "86169.19"
+          ],
+          [
+            "2025-03-01",
+            "54626.039999999986",
+            "140795.22999999998"
+          ],
+          [
+            "2025-04-01",
+            "39689.630000000005",
+            "180484.86"
+          ],
+          [
+            "2025-05-01",
+            "62950.91999999999",
+            "243435.77999999997"
+          ]
+        ],
+        "pred_columns": [
+          "month",
+          "monthly_revenue",
+          "cumulative_revenue"
+        ],
+        "pred_rows": 12,
+        "gold_preview": [
+          [
+            "2025-01-01",
+            "48135.36999999999"
+          ],
+          [
+            "2025-02-01",
+            "86169.19"
+          ],
+          [
+            "2025-03-01",
+            "140795.22999999998"
+          ],
+          [
+            "2025-04-01",
+            "180484.86"
+          ],
+          [
+            "2025-05-01",
+            "243435.77999999997"
+          ]
+        ],
+        "gold_rows": 12
+      },
+      {
+        "id": "q31",
+        "category": "multi_filter",
+        "question": "How many Electronics orders had revenue over 2000?",
+        "gold_sql": [
+          "SELECT COUNT(*) FROM sales WHERE category = 'Electronics' AND revenue > 2000"
+        ],
+        "pred_sql": "SELECT COUNT(*) AS electronics_orders_over_2000 FROM sales WHERE category = 'Electronics' AND revenue > 2000",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 6.94,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "91"
+          ]
+        ],
+        "pred_columns": [
+          "electronics_orders_over_2000"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "91"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q32",
+        "category": "multi_filter",
+        "question": "Total revenue from phones sold in the North region",
+        "gold_sql": [
+          "SELECT SUM(revenue) FROM sales WHERE product = 'Phone' AND region = 'North'"
+        ],
+        "pred_sql": "SELECT SUM(revenue) AS total_revenue\nFROM sales\nWHERE region = 'North' AND product = 'Phone'",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 6.92,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "67424.93"
+          ]
+        ],
+        "pred_columns": [
+          "total_revenue"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "67424.93"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q33",
+        "category": "multi_filter",
+        "question": "List the orders with a quantity of at least 4 and a unit price above 800. Show the order id, product and revenue.",
+        "gold_sql": [
+          "SELECT order_id, product, revenue FROM sales WHERE quantity >= 4 AND unit_price > 800"
+        ],
+        "pred_sql": "SELECT order_id, product, revenue FROM sales WHERE quantity >= 4 AND unit_price > 800 LIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.52,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "1209",
+            "Phone",
+            "3387.68"
+          ],
+          [
+            "1350",
+            "Laptop",
+            "5182.0"
+          ],
+          [
+            "1281",
+            "Laptop",
+            "5554.4"
+          ],
+          [
+            "1029",
+            "Phone",
+            "3496.88"
+          ],
+          [
+            "1287",
+            "Laptop",
+            "5562.76"
+          ]
+        ],
+        "pred_columns": [
+          "order_id",
+          "product",
+          "revenue"
+        ],
+        "pred_rows": 32,
+        "gold_preview": [
+          [
+            "1209",
+            "Phone",
+            "3387.68"
+          ],
+          [
+            "1350",
+            "Laptop",
+            "5182.0"
+          ],
+          [
+            "1281",
+            "Laptop",
+            "5554.4"
+          ],
+          [
+            "1029",
+            "Phone",
+            "3496.88"
+          ],
+          [
+            "1287",
+            "Laptop",
+            "5562.76"
+          ]
+        ],
+        "gold_rows": 32
+      },
+      {
+        "id": "q34",
+        "category": "multi_filter",
+        "question": "How many Furniture orders came from the East or West regions?",
+        "gold_sql": [
+          "SELECT COUNT(*) FROM sales WHERE category = 'Furniture' AND region IN ('East', 'West')"
+        ],
+        "pred_sql": "SELECT COUNT(*) AS furniture_order_count FROM \"sales\" WHERE \"category\" = 'Furniture' AND \"region\" IN ('East','West')",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.1,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "97"
+          ]
+        ],
+        "pred_columns": [
+          "furniture_order_count"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "97"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q35",
+        "category": "multi_filter",
+        "question": "Which products have an average unit price above 300?",
+        "gold_sql": [
+          "SELECT product FROM sales GROUP BY product HAVING AVG(unit_price) > 300"
+        ],
+        "pred_sql": "SELECT product AS x,\n       AVG(unit_price) AS y\nFROM sales\nGROUP BY product\nHAVING AVG(unit_price) > 300\nORDER BY y DESC\nLIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.0,
+        "status": "correct",
+        "strict": false,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "Laptop",
+            "1154.423454545455"
+          ],
+          [
+            "Phone",
+            "703.7378431372548"
+          ]
+        ],
+        "pred_columns": [
+          "x",
+          "y"
+        ],
+        "pred_rows": 2,
+        "gold_preview": [
+          [
+            "Phone"
+          ],
+          [
+            "Laptop"
+          ]
+        ],
+        "gold_rows": 2
+      },
+      {
+        "id": "q36",
+        "category": "percent_window",
+        "question": "What percentage of total revenue comes from Electronics?",
+        "gold_sql": [
+          "SELECT 100.0 * SUM(revenue) FILTER (WHERE category = 'Electronics') / SUM(revenue) FROM sales"
+        ],
+        "pred_sql": "WITH total AS (SELECT SUM(revenue) AS total_rev FROM sales), electronics AS (SELECT SUM(revenue) AS elec_rev FROM sales WHERE category = 'Electronics') SELECT 'Electronics' AS category, ROUND(100.0 * elec_rev / total_rev, 2) AS pct FROM total, electronics LIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.76,
+        "status": "correct",
+        "strict": false,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "Electronics",
+            "82.61"
+          ]
+        ],
+        "pred_columns": [
+          "category",
+          "pct"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "82.60738029047127"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q37",
+        "category": "percent_window",
+        "question": "Share of revenue by category, in percent",
+        "gold_sql": [
+          "SELECT category, 100.0 * SUM(revenue) / SUM(SUM(revenue)) OVER () FROM sales GROUP BY category"
+        ],
+        "pred_sql": "WITH cat_rev AS (\n  SELECT category, SUM(revenue) AS revenue\n  FROM sales\n  GROUP BY category\n),\ntotal_rev AS (\n  SELECT SUM(revenue) AS total FROM sales\n)\nSELECT\n  cat_rev.category AS x,\n  ROUND(100.0 * cat_rev.revenue / total_rev.total, 2) AS y\nFROM cat_rev, total_rev\nORDER BY y DESC\nLIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.07,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "Electronics",
+            "82.61"
+          ],
+          [
+            "Furniture",
+            "16.83"
+          ],
+          [
+            "Stationery",
+            "0.57"
+          ]
+        ],
+        "pred_columns": [
+          "x",
+          "y"
+        ],
+        "pred_rows": 3,
+        "gold_preview": [
+          [
+            "Electronics",
+            "82.60738029047131"
+          ],
+          [
+            "Stationery",
+            "0.56526308464842"
+          ],
+          [
+            "Furniture",
+            "16.827356624880267"
+          ]
+        ],
+        "gold_rows": 3
+      },
+      {
+        "id": "q38",
+        "category": "percent_window",
+        "question": "For each region, which product sold the most units?",
+        "gold_sql": [
+          "SELECT region, product FROM (SELECT region, product, ROW_NUMBER() OVER (PARTITION BY region ORDER BY SUM(quantity) DESC) AS rn FROM sales GROUP BY region, product) WHERE rn = 1"
+        ],
+        "pred_sql": "WITH prod_qty AS (SELECT region, product, SUM(quantity) AS total_units FROM sales GROUP BY region, product), ranked AS (SELECT region, product, total_units, ROW_NUMBER() OVER (PARTITION BY region ORDER BY total_units DESC) AS rn FROM prod_qty) SELECT region, product, total_units AS units FROM ranked WHERE rn = 1 ORDER BY region LIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.01,
+        "status": "correct",
+        "strict": false,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "East",
+            "Notebook",
+            "104"
+          ],
+          [
+            "North",
+            "Phone",
+            "96"
+          ],
+          [
+            "South",
+            "Notebook",
+            "95"
+          ],
+          [
+            "West",
+            "Phone",
+            "73"
+          ]
+        ],
+        "pred_columns": [
+          "region",
+          "product",
+          "units"
+        ],
+        "pred_rows": 4,
+        "gold_preview": [
+          [
+            "North",
+            "Phone"
+          ],
+          [
+            "East",
+            "Notebook"
+          ],
+          [
+            "West",
+            "Phone"
+          ],
+          [
+            "South",
+            "Notebook"
+          ]
+        ],
+        "gold_rows": 4
+      },
+      {
+        "id": "q39",
+        "category": "percent_window",
+        "question": "Which products have total revenue above the average total revenue per product?",
+        "gold_sql": [
+          "WITH p AS (SELECT product, SUM(revenue) AS r FROM sales GROUP BY product) SELECT product FROM p WHERE r > (SELECT AVG(r) FROM p)"
+        ],
+        "pred_sql": "WITH product_rev AS (\n    SELECT product, SUM(revenue) AS total_revenue\n    FROM sales\n    GROUP BY product\n), avg_rev AS (\n    SELECT AVG(total_revenue) AS avg_rev\n    FROM product_rev\n)\nSELECT p.product AS product,\n       p.total_revenue AS total_revenue\nFROM product_rev p, avg_rev a\nWHERE p.total_revenue > a.avg_rev\nORDER BY p.total_revenue DESC\nLIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.79,
+        "status": "correct",
+        "strict": false,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "Phone",
+            "214507.56"
+          ],
+          [
+            "Laptop",
+            "178498.85999999996"
+          ]
+        ],
+        "pred_columns": [
+          "product",
+          "total_revenue"
+        ],
+        "pred_rows": 2,
+        "gold_preview": [
+          [
+            "Phone"
+          ],
+          [
+            "Laptop"
+          ]
+        ],
+        "gold_rows": 2
+      },
+      {
+        "id": "q40",
+        "category": "join",
+        "question": "Which regions beat their revenue target?",
+        "gold_sql": [
+          "SELECT s.region FROM sales s JOIN region_targets t ON s.region = t.region GROUP BY s.region, t.revenue_target HAVING SUM(s.revenue) > t.revenue_target"
+        ],
+        "pred_sql": "WITH region_rev AS (\n    SELECT region, SUM(revenue) AS total_revenue\n    FROM \"sales\"\n    GROUP BY region\n)\nSELECT r.region,\n       r.total_revenue,\n       t.revenue_target\nFROM region_rev r\nJOIN \"region_targets\" t USING (region)\nWHERE r.total_revenue > t.revenue_target\nORDER BY r.total_revenue DESC\nLIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.67,
+        "status": "correct",
+        "strict": false,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "North",
+            "148689.25999999995",
+            "140000"
+          ],
+          [
+            "South",
+            "117195.65000000001",
+            "110000"
+          ]
+        ],
+        "pred_columns": [
+          "region",
+          "total_revenue",
+          "revenue_target"
+        ],
+        "pred_rows": 2,
+        "gold_preview": [
+          [
+            "South"
+          ],
+          [
+            "North"
+          ]
+        ],
+        "gold_rows": 2
+      },
+      {
+        "id": "q41",
+        "category": "join",
+        "question": "Show each region's revenue as a percentage of its target",
+        "gold_sql": [
+          "SELECT s.region, 100.0 * SUM(s.revenue) / t.revenue_target FROM sales s JOIN region_targets t ON s.region = t.region GROUP BY s.region, t.revenue_target"
+        ],
+        "pred_sql": "WITH region_rev AS (SELECT region, SUM(revenue) AS total_revenue FROM sales GROUP BY region) SELECT r.region, ROUND(100.0 * r.total_revenue / t.revenue_target, 2) AS pct FROM region_rev r JOIN region_targets t USING (region) ORDER BY pct DESC LIMIT 100",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.36,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "South",
+            "106.54"
+          ],
+          [
+            "North",
+            "106.21"
+          ],
+          [
+            "East",
+            "97.8"
+          ],
+          [
+            "West",
+            "95.41"
+          ]
+        ],
+        "pred_columns": [
+          "region",
+          "pct"
+        ],
+        "pred_rows": 4,
+        "gold_preview": [
+          [
+            "West",
+            "95.40932592592594"
+          ],
+          [
+            "North",
+            "106.20661428571425"
+          ],
+          [
+            "East",
+            "97.79624166666666"
+          ],
+          [
+            "South",
+            "106.5415"
+          ]
+        ],
+        "gold_rows": 4
+      },
+      {
+        "id": "q42",
+        "category": "join",
+        "question": "Who manages the region with the highest total revenue?",
+        "gold_sql": [
+          "SELECT t.manager FROM sales s JOIN region_targets t ON s.region = t.region GROUP BY t.manager ORDER BY SUM(s.revenue) DESC LIMIT 1"
+        ],
+        "pred_sql": "WITH region_rev AS (\n    SELECT \"region\", SUM(\"revenue\") AS total_revenue\n    FROM \"sales\"\n    GROUP BY \"region\"\n)\nSELECT rt.\"manager\", rt.\"region\", rr.total_revenue\nFROM region_rev rr\nJOIN \"region_targets\" rt USING (\"region\")\nORDER BY rr.total_revenue DESC\nLIMIT 1",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.38,
+        "status": "correct",
+        "strict": false,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "Marcus Lee",
+            "North",
+            "148689.25999999995"
+          ]
+        ],
+        "pred_columns": [
+          "manager",
+          "region",
+          "total_revenue"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "Marcus Lee"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q43",
+        "category": "join",
+        "question": "Total revenue by regional manager",
+        "gold_sql": [
+          "SELECT t.manager, SUM(s.revenue) FROM sales s JOIN region_targets t ON s.region = t.region GROUP BY t.manager"
+        ],
+        "pred_sql": "WITH manager_rev AS (\n    SELECT rt.manager,\n           SUM(s.revenue) AS total_revenue\n    FROM \"sales\" s\n    JOIN \"region_targets\" rt ON s.region = rt.region\n    GROUP BY rt.manager\n)\nSELECT manager,\n       total_revenue\nFROM manager_rev\nORDER BY total_revenue DESC",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 7.08,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "Marcus Lee",
+            "148689.25999999995"
+          ],
+          [
+            "Tom Becker",
+            "128802.59000000001"
+          ],
+          [
+            "Priya Shah",
+            "117355.48999999999"
+          ],
+          [
+            "Ana Gomez",
+            "117195.65000000001"
+          ]
+        ],
+        "pred_columns": [
+          "manager",
+          "total_revenue"
+        ],
+        "pred_rows": 4,
+        "gold_preview": [
+          [
+            "Marcus Lee",
+            "148689.25999999995"
+          ],
+          [
+            "Tom Becker",
+            "128802.59000000001"
+          ],
+          [
+            "Priya Shah",
+            "117355.48999999999"
+          ],
+          [
+            "Ana Gomez",
+            "117195.65000000001"
+          ]
+        ],
+        "gold_rows": 4
+      },
+      {
+        "id": "q44",
+        "category": "follow_up",
+        "question": "Now only for the North region",
+        "gold_sql": [
+          "SELECT category, SUM(revenue) FROM sales WHERE region = 'North' GROUP BY category"
+        ],
+        "pred_sql": "SELECT category, SUM(revenue) AS total_revenue FROM sales WHERE region = 'North' GROUP BY category ORDER BY total_revenue DESC",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 6.71,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "Electronics",
+            "127381.31000000003"
+          ],
+          [
+            "Furniture",
+            "20714.930000000004"
+          ],
+          [
+            "Stationery",
+            "593.02"
+          ]
+        ],
+        "pred_columns": [
+          "category",
+          "total_revenue"
+        ],
+        "pred_rows": 3,
+        "gold_preview": [
+          [
+            "Electronics",
+            "127381.31000000003"
+          ],
+          [
+            "Stationery",
+            "593.02"
+          ],
+          [
+            "Furniture",
+            "20714.930000000004"
+          ]
+        ],
+        "gold_rows": 3
+      },
+      {
+        "id": "q45",
+        "category": "follow_up",
+        "question": "Same, but for the West region",
+        "gold_sql": [
+          "SELECT product, SUM(quantity) AS q FROM sales WHERE region = 'West' GROUP BY product ORDER BY q DESC LIMIT 3"
+        ],
+        "pred_sql": "SELECT product, SUM(quantity) AS total_quantity FROM sales WHERE region = 'West' GROUP BY product ORDER BY total_quantity DESC LIMIT 3",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 6.93,
+        "status": "correct",
+        "strict": true,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "Phone",
+            "73"
+          ],
+          [
+            "Notebook",
+            "66"
+          ],
+          [
+            "Pen Pack",
+            "55"
+          ]
+        ],
+        "pred_columns": [
+          "product",
+          "total_quantity"
+        ],
+        "pred_rows": 3,
+        "gold_preview": [
+          [
+            "Phone",
+            "73"
+          ],
+          [
+            "Notebook",
+            "66"
+          ],
+          [
+            "Pen Pack",
+            "55"
+          ]
+        ],
+        "gold_rows": 3
+      },
+      {
+        "id": "q46",
+        "category": "follow_up",
+        "question": "And how many of those were Electronics?",
+        "gold_sql": [
+          "SELECT COUNT(*) FROM sales WHERE region = 'West' AND category = 'Electronics'"
+        ],
+        "pred_sql": "SELECT COUNT(*) FILTER (WHERE region = 'West') AS west_order_count,\n       COUNT(*) FILTER (WHERE region = 'West' AND category = 'Electronics') AS west_electronics_order_count\nFROM sales",
+        "attempts": 1,
+        "error": "",
+        "elapsed_s": 6.7,
+        "status": "correct",
+        "strict": false,
+        "relaxed": true,
+        "pred_preview": [
+          [
+            "134",
+            "54"
+          ]
+        ],
+        "pred_columns": [
+          "west_order_count",
+          "west_electronics_order_count"
+        ],
+        "pred_rows": 1,
+        "gold_preview": [
+          [
+            "54"
+          ]
+        ],
+        "gold_rows": 1
+      },
+      {
+        "id": "q47",
+        "category": "unanswerable",
+        "question": "What is the profit margin for each product?",
+        "gold_sql": [],
+        "pred_sql": "",
+        "attempts": 0,
+        "error": "Profit margin cannot be calculated because the tables do not contain cost or profit information, only revenue.",
+        "elapsed_s": 7.02,
+        "status": "declined",
+        "strict": true,
+        "relaxed": true
+      },
+      {
+        "id": "q48",
+        "category": "unanswerable",
+        "question": "Which customer placed the most orders?",
+        "gold_sql": [],
+        "pred_sql": "",
+        "attempts": 0,
+        "error": "The schema does not contain any column representing a customer, so we cannot determine which customer placed the most orders.",
+        "elapsed_s": 7.18,
+        "status": "declined",
+        "strict": true,
+        "relaxed": true
+      }
+    ]
+  ]
+}

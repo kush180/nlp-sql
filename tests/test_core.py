@@ -28,6 +28,14 @@ from .conftest import sql_reply
         "select replace (region, '-', ' ') from sales",
         "SELECT UPPER(REPLACE(REPLACE(region, 'a', 'b'), 'c', 'd')) FROM sales",
         "SELECT * REPLACE (revenue * 2 AS revenue) FROM sales",
+        # Ordinary column names that are also SQL command words.
+        "SELECT load, use, call FROM trips",
+        "SELECT AVG(load) AS avg_load FROM servers WHERE use = 'prod'",
+        "SELECT region, SUM(set) FROM t GROUP BY region ORDER BY copy",
+        "SELECT update, delete, insert, drop, export, import FROM audit_log",
+        "WITH x AS (SELECT load FROM t) SELECT load FROM x",
+        "FROM sales SELECT region",
+        "-- top regions\nSELECT region FROM sales",
     ],
 )
 def test_allows_selects(sql):
@@ -50,6 +58,15 @@ def test_allows_selects(sql):
         "CREATE OR REPLACE TABLE sales AS SELECT 1",
         "INSERT OR REPLACE INTO sales VALUES (1)",
         "SELECT REPLACE(region, 'a', 'b') FROM sales; DROP TABLE sales",
+        "LOAD httpfs",
+        "INSTALL httpfs",
+        "USE memory",
+        "CALL pragma_version()",
+        "DETACH db",
+        "EXPORT DATABASE 'out'",
+        "/* note */ DELETE FROM sales",
+        "WITH x AS (SELECT 1) DELETE FROM sales",
+        "SELECT load FROM t; LOAD httpfs",
         "",
     ],
 )
