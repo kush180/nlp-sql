@@ -12,6 +12,24 @@ Upload datasets, ask questions in plain English, and get the SQL, results, a cha
 | **AI Analyst** | Chat: ask a question, get insights, a chart, the result table and the SQL (editable) |
 | **Query History** | Every question this session with its SQL and results; search, filter by status, ask again |
 
+## Screenshots
+
+**Dashboard**
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+**Data Explorer**
+
+![Data Explorer](docs/screenshots/data-explorer.png)
+
+**AI Analyst**
+
+![AI Analyst](docs/screenshots/ai-analyst.png)
+
+**Query History**
+
+![Query History](docs/screenshots/query-history.png)
+
 ## Run it
 
 You only need Python. The React app is already built into `frontend/dist`, and the Python server serves it.

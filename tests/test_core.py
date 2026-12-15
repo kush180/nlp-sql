@@ -24,6 +24,10 @@ from .conftest import sql_reply
         "```sql\nSELECT 1\n```",
         "SELECT 'drop table x' AS note",
         'SELECT 1 AS "update"',
+        "SELECT REPLACE(region, 'North', 'N') AS r FROM sales",
+        "select replace (region, '-', ' ') from sales",
+        "SELECT UPPER(REPLACE(REPLACE(region, 'a', 'b'), 'c', 'd')) FROM sales",
+        "SELECT * REPLACE (revenue * 2 AS revenue) FROM sales",
     ],
 )
 def test_allows_selects(sql):
@@ -43,6 +47,9 @@ def test_allows_selects(sql):
         "COPY sales TO 'out.csv'",
         "SET enable_external_access = true",
         "PRAGMA database_list",
+        "CREATE OR REPLACE TABLE sales AS SELECT 1",
+        "INSERT OR REPLACE INTO sales VALUES (1)",
+        "SELECT REPLACE(region, 'a', 'b') FROM sales; DROP TABLE sales",
         "",
     ],
 )

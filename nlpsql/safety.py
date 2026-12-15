@@ -14,9 +14,12 @@ class UnsafeQueryError(ValueError):
 _ALLOWED_TYPES = {duckdb.StatementType.SELECT}
 
 # Belt-and-braces keyword check on top of the parser. These never belong in a
-# read-only analytical query, even inside a CTE.
+# read-only analytical query, even inside a CTE. REPLACE is only blocked as a
+# statement keyword (CREATE OR REPLACE, INSERT OR REPLACE, REPLACE INTO); when
+# followed by "(" it is the harmless REPLACE() string function or DuckDB's
+# SELECT * REPLACE (...) column modifier, so it is allowed.
 _FORBIDDEN = re.compile(
-    r"\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|REPLACE|TRUNCATE|ATTACH|DETACH|"
+    r"\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|REPLACE(?!\s*\()|TRUNCATE|ATTACH|DETACH|"
     r"COPY|EXPORT|IMPORT|INSTALL|LOAD|PRAGMA|SET|RESET|CALL|CHECKPOINT|VACUUM|"
     r"GRANT|REVOKE|USE)\b",
     re.IGNORECASE,
